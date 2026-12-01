@@ -1,0 +1,877 @@
+/* ======== 1. RESET ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) var(--bg-medium);
+}
+
+/* ======== 2. VARIÁVEIS CSS E PALETA DE CORES ======== */
+:root {
+  --primary-color: #6d28d9;
+  --primary-hover: #7c3aed;
+  --bg-dark: #111;
+  --bg-medium: #1a1a1a;
+  --bg-light: #202020;
+  --text-light: #fff;
+  --text-secondary: #d8d8d8;
+  --text-dim: #777;
+}
+
+/* ======== 3. ESTILOS GERAIS/UTILITÁRIOS ======== */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 16px;
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--text-light);
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Esconde elementos visualmente mas mantém para leitores de tela */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ======== 3.1 ESTILO DA BARRA DE ROLAGEM ======== */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-medium);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary-color);
+  border-radius: 10px;
+  border: 3px solid var(--bg-medium);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ======== 4. HEADER (NAVBAR e MENU MOBILE) ======== */
+.header {
+  background: rgba(20, 20, 20, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.header.scrolled {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Pixelify Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.logo {
+  color: var(--text-light);
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.nav-links a {
+  color: #aaa;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+/* Menu Mobile */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: rgba(20, 20, 20, 0.95);
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  padding: 1rem 0;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.mobile-menu a {
+  color: #ccc;
+  padding: 1rem 0;
+  display: block;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover {
+  color: #fff;
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+/* ======== 5. HERO (#hero) ======== */
+.hero {
+  height: 100vh;
+  background: url('https://placehold.co/1600x900') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  max-width: 700px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  font-family: 'Pixelify Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-content p {
+  margin-bottom: 2rem;
+  color: #ccc;
+}
+
+/* Animações do Hero */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content h1 {
+  animation: slideInUp 0.8s ease-out 0.2s backwards;
+}
+
+.hero-content p {
+  animation: slideInUp 0.8s ease-out 0.4s backwards;
+}
+
+.hero-content .btn-primary {
+  animation: slideInUp 0.8s ease-out 0.6s backwards;
+}
+
+/* ======== 6. PORTFÓLIO (#portfolio) ======== */
+.portfolio {
+  background: var(--bg-medium);
+  padding: 5rem 2rem;
+}
+
+.portfolio h2 {
+  font-family: 'Pixelify Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-carousel {
+  display: flex;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 2rem;
+  padding: 1rem 0;
+  scrollbar-width: none; /* Firefox */
+  cursor: grab;
+  user-select: none;
+}
+
+.portfolio-carousel.active-dragging {
+  cursor: grabbing;
+}
+
+.portfolio-carousel::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Cartão do Carrossel */
+.portfolio-card {
+  flex: 0 0 350px;
+  scroll-snap-align: start;
+  background: #222;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.portfolio-card .card-body p {
+  font-size: 0.95rem;
+}
+
+.card-body h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #fff;
+  margin-top: 15px;
+  transition: transform 0.2s;
+}
+
+.tag:hover {
+  transform: translateY(-2px);
+}
+
+.tag-purple {
+  background: var(--primary-color);
+  color: #111;
+}
+.tag-blue {
+  background: #2563eb;
+  color: #111;
+}
+.tag-green {
+  background: #16a34a;
+  color: #111;
+}
+.tag-yellow {
+  background: #facc15;
+  color: #111;
+}
+
+/* Botões do Carrossel */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--primary-color);
+  color: var(--text-light);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.carousel-btn:hover {
+  opacity: 1;
+  background-color: var(--primary-hover);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn {
+  left: 15px;
+}
+
+.next-btn {
+  right: 15px;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: translateY(-50%) scale(1);
+  background-color: var(--primary-color);
+}
+
+/* Paginação (Dots) do Carrossel */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem; /* 12px */
+  margin-top: 1.5rem; /* 24px */
+  position: relative;
+  z-index: 10;
+}
+
+.carousel-dot {
+  background: none;
+  border: none;
+  padding: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--text-dim);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+.carousel-dot.active {
+  background-color: var(--primary-color);
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* ======== 7. SERVIÇOS (#servicos) ======== */
+.servicos {
+  padding: 5rem 2rem;
+  text-align: center;
+  background-color: var(--bg-dark);
+}
+
+.servicos h2 {
+  font-family: 'Pixelify Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 3rem auto 0;
+  justify-content: center;
+}
+
+.service-card {
+  background: var(--bg-medium);
+  padding: 2.5rem 2rem;
+  border-radius: 1rem;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+/* Ícone dentro do card */
+.service-card .icon-box {
+  width: 70px;
+  height: 70px;
+  background: rgba(109, 40, 217, 0.1); /* Fundo roxo suave */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: background 0.3s ease;
+}
+
+.service-card .icon-box img {
+  width: 32px;
+  height: 32px;
+  filter: invert(1);
+}
+
+.service-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--text-light);
+}
+
+.service-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  background: #222;
+  border-color: var(--primary-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.service-card:hover .icon-box {
+  background: var(--primary-color);
+}
+
+/* ======== 8. SOBRE (#sobre) ======== */
+.sobre {
+  background: #1a1a1a;
+  padding: 5rem 2rem;
+}
+
+.sobre h2 {
+  font-family: 'Pixelify Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sobre-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sobre-content img {
+  border-radius: 1rem;
+  width: 40%;
+  max-width: none;
+  height: auto;
+}
+
+.sobre-text {
+  width: 50%;
+  font-size: 1.1rem;
+}
+
+.sobre-text strong {
+  font-weight: 700;
+  color: var(--text-light, #fff);
+}
+
+/* ======== 9. CONTATO (#contato) ======== */
+.contato {
+  background: var(--bg-light);
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.contato h2 {
+  font-family: 'Pixelify Sans', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contato p {
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.social-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Card Base */
+.social-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: var(--bg-medium);
+  border-radius: 1rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid transparent;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  filter: invert(1); /* Padrão: Branco */
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.social-item span {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ======== CORES DAS REDES (USANDO CLASSES) ======== */
+
+/* 1. Instagram - Rosa/Magenta */
+.social-item.instagram:hover {
+  border-color: #e1306c;
+  box-shadow: 0 8px 24px rgba(225, 48, 108, 0.25);
+}
+.social-item.instagram:hover .social-icon {
+  filter: invert(27%) sepia(91%) saturate(2352%) hue-rotate(323deg)
+    brightness(93%) contrast(92%);
+}
+.social-item.instagram:hover span {
+  color: #e1306c;
+}
+
+/* 2. YouTube - Vermelho */
+.social-item.youtube:hover {
+  border-color: #ff0000;
+  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.25);
+}
+.social-item.youtube:hover .social-icon {
+  filter: invert(14%) sepia(90%) saturate(6389%) hue-rotate(358deg)
+    brightness(96%) contrast(116%);
+}
+.social-item.youtube:hover span {
+  color: #ff0000;
+}
+
+/* 3. Discord - AZUL VIBRANTE */
+.social-item.discord:hover {
+  border-color: #404eed;
+  box-shadow: 0 8px 24px rgba(64, 78, 237, 0.3);
+}
+.social-item.discord:hover .social-icon {
+  filter: invert(27%) sepia(85%) saturate(3500%) hue-rotate(224deg)
+    brightness(95%) contrast(92%);
+}
+.social-item.discord:hover span {
+  color: #404eed;
+}
+
+/* 4. GitHub - Branco/Cinza */
+.social-item.github:hover {
+  border-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+  background: #252525;
+}
+.social-item.github:hover .social-icon {
+  filter: invert(1);
+}
+.social-item.github:hover span {
+  color: #ffffff;
+}
+
+/* 5. Twitch - Roxo */
+.social-item.twitch:hover {
+  border-color: #9146ff;
+  box-shadow: 0 8px 24px rgba(145, 70, 255, 0.25);
+}
+.social-item.twitch:hover .social-icon {
+  filter: invert(38%) sepia(54%) saturate(4155%) hue-rotate(249deg)
+    brightness(98%) contrast(106%);
+}
+.social-item.twitch:hover span {
+  color: #9146ff;
+}
+
+/* 6. E-mail - Amarelo */
+.social-item.email:hover {
+  border-color: #facc15;
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.25);
+}
+.social-item.email:hover .social-icon {
+  filter: invert(89%) sepia(26%) saturate(6744%) hue-rotate(357deg)
+    brightness(101%) contrast(104%);
+}
+.social-item.email:hover span {
+  color: #facc15;
+}
+
+/* Interatividade Geral */
+.social-item:hover {
+  transform: translateY(-5px);
+  background: #1e1e1e;
+}
+.social-item:hover .social-icon {
+  transform: scale(1.15);
+}
+
+/* ======== 10. BOTÃO VOLTAR AO TOPO (#back-to-top) ======== */
+.back-to-top {
+  display: none;
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  text-align: center;
+  line-height: 45px;
+  font-size: 1.5rem;
+  text-decoration: none;
+  z-index: 1000;
+  opacity: 0.8;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.back-to-top:hover {
+  opacity: 1;
+  background-color: var(--primary-hover);
+  transform: scale(1.1);
+}
+
+.back-to-top.show {
+  display: block;
+}
+
+/* ======== 11. FOOTER (Rodapé) ======== */
+.footer {
+  background: #111;
+  color: #777;
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+
+/* ======== 12. ANIMAÇÕES GLOBAIS (Intersection Observer) ======== */
+.opacity-0 {
+  opacity: 0 !important;
+}
+.translate-y-4 {
+  transform: translateY(1rem) !important;
+}
+
+.animate-fadeInUp {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.transition-transform {
+  transition-property: transform, opacity;
+}
+.duration-1000 {
+  transition-duration: 1000ms;
+}
+.ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ======== 13. ACESSIBILIDADE DE FOCO ======== */
+a:focus,
+button:focus,
+.btn-primary:focus {
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* ======== 13.1 REDUCED MOTION ======== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ======== 14. MEDIA QUERIES (Responsivo) ======== */
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .service-card {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Header */
+  .nav-links {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+    margin-left: 1rem;
+  }
+
+  /* Portfolio */
+  .portfolio-card {
+    flex: 0 0 90%;
+    margin: 0 5%;
+    scroll-snap-align: center;
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
+
+  .prev-btn {
+    left: 8px;
+  }
+
+  .next-btn {
+    right: 8px;
+  }
+
+  /* Sobre */
+  .sobre-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sobre-content img,
+  .sobre-text {
+    width: 100%;
+    max-width: 500px;
+  }
+  .sobre-content img {
+    margin-bottom: 1rem;
+  }
+
+  /* Contato */
+  .social-links-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  /* Hero */
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  /* Seções */
+  .portfolio,
+  .servicos,
+  .sobre,
+  .contato {
+    padding: 4rem 1rem;
+  }
+
+  /* Voltar ao Topo */
+  .back-to-top {
+    bottom: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-links-grid {
+    grid-template-columns: 1fr;
+  }
+}

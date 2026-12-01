@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Nonabits Studio | Desenvolvimento de Jogos, Apps e Design
+    </title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+
+    <meta
+      name="description"
+      content="Nonabits Studio: desenvolvimento de jogos 2D/3D, design UI/UX e aplicativos mobile. Transformamos ideias em realidade digital com React Native, Godot e tecnologias modernas."
+    />
+
+    <meta property="og:title" content="Nonabits Studio" />
+    <meta
+      property="og:description"
+      content="Transformamos Ideias em Realidade Digital."
+    />
+    <meta
+      property="og:image"
+      content="https://nonabits.com/og-image.jpg"
+    />
+    <meta property="og:url" content="https://nonabits.com" />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="navbar">
+        <a href="#hero" class="logo">Nonabits</a>
+        <div
+          class="nav-links"
+          role="navigation"
+          aria-label="Menu principal desktop"
+        >
+          <a href="#portfolio">Portfólio</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          class="menu-btn"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </nav>
+
+      <div
+        class="mobile-menu"
+        role="navigation"
+        aria-label="Menu principal mobile"
+      >
+        <a href="#portfolio">Portfólio</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Transformamos Ideias em Realidade Digital.</h1>
+        <p>
+          O seu estúdio de desenvolvimento de jogos, design, apps e muito mais.
+        </p>
+        <a href="#portfolio" class="btn-primary">Veja Nossos Projetos</a>
+      </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio" class="portfolio">
+      <h2 class="section-title">Nossos Projetos</h2>
+
+      <div class="carousel-wrapper">
+        <div id="portfolio-carousel" class="portfolio-carousel">
+          <div class="portfolio-card">
+            <img
+              src="assets/portfolio-images/tic-tac-toe.png"
+              alt="Interface do jogo da velha (Tic-Tac-Toe) com fundo em gradiente"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Jogo da Velha (Tic-Tac-Toe) com Lógica de Jogo</h3>
+              <p>
+                Implementação completa do clássico Jogo da Velha. O projeto
+                inclui a lógica de turnos (X e O), verificação de condições de
+                vitória (linhas, colunas e diagonais) e de empate, além de um
+                sistema de reinício e feedback visual (hover).
+              </p>
+
+              <span class="tag tag-purple">Jogos</span>
+              <span class="tag tag-blue">Websites</span>
+            </div>
+          </div>
+
+          <div class="portfolio-card">
+            <img
+              src="assets/portfolio-images/dev-links.png"
+              alt="Mockup do projeto de agregador de links"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Plataforma de Agregação de Links "Link-in-Bio"</h3>
+              <p>
+                Desenvolvimento de um hub digital completo para centralizar
+                redes sociais, projetos e contatos em um único link. Ideal para
+                branding pessoal.
+              </p>
+
+              <span class="tag tag-blue">Websites</span>
+            </div>
+          </div>
+
+          <div class="portfolio-card">
+            <img
+              src="assets/portfolio-images/platform-2d.png"
+              alt="Screenshot de um jogo de plataforma 2D feito na Godot Engine"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Jogo de Plataforma 2D com Godot Engine</h3>
+              <p>
+                Desenvolvimento de um jogo completo de plataforma, cobrindo a
+                lógica de movimentação, detecção de colisão, física de pulo e
+                mecânicas de nível. Demonstra proficiência na Godot Engine e na
+                linguagem GDScript para controle de personagens e estados de
+                jogo.
+              </p>
+
+              <span class="tag tag-purple">Jogos</span>
+            </div>
+          </div>
+
+          <div class="portfolio-card">
+            <img
+              src="assets/portfolio-images/recipe-page.png"
+              alt="Foto de Cupcakes de Café com Chantilly"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Página de Receita: Cupcake de Café com Chantilly</h3>
+              <p>
+                Design e desenvolvimento de uma página de receita em Português
+                com foco em uma tipografia elegante, layout otimizado e bom uso
+                do espaço em branco.
+              </p>
+              <span class="tag tag-blue">Websites</span>
+            </div>
+          </div>
+
+          <div class="portfolio-card">
+            <img
+              src="assets/portfolio-images/links-app.png"
+              alt="Interface do aplicativo mobile Links para gestão de links"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>DevLinks: Mobile Link Manager</h3>
+              <p>
+                Aplicativo nativo para Android e iOS desenvolvido com
+                <strong>React Native</strong> e <strong>Expo</strong>. A
+                aplicação centraliza links, utilizando o moderno
+                <strong>Expo Router</strong> para navegação baseada em arquivos
+                e componentes nativos otimizados para oferecer uma experiência
+                de usuário fluida.
+              </p>
+
+              <span class="tag tag-green">Aplicativos</span>
+            </div>
+          </div>
+
+          <div class="portfolio-card">
+            <img
+              src="assets/portfolio-images/prompts-manager.png"
+              alt="Interface de gerenciador de prompts em tema escuro"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>
+                Prompt Manager: Aplicação Desktop para Produtividade com IA
+              </h3>
+              <p>
+                Desenvolvimento e implementação de uma ferramenta de
+                gerenciamento de prompts de IA como
+                <i>aplicação executável (Desktop App)</i>. A interface (UI/UX)
+                possui recursos de busca, cópia, salvamento e organização de
+                alto desempenho.
+              </p>
+              <span class="tag tag-green">Aplicativos</span>
+              <span class="tag tag-blue">Websites</span>
+            </div>
+          </div>
+
+          <div class="portfolio-card">
+            <img
+              src="assets/portfolio-images/portfolio-page.png"
+              alt="Página inicial do portfolio pessoal com imagem de desenvolvedor"
+              loading="lazy"
+            />
+            <div class="card-body">
+              <h3>Design de Portfolio Pessoal</h3>
+              <p>
+                Desenvolvimento de um portfolio pessoal focado em desenvolvedor
+                full-stack/game com um design minimalista e moderno, destacando
+                habilidades e projetos.
+              </p>
+              <span class="tag tag-blue">Websites</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="prev-btn"
+          class="carousel-btn prev-btn"
+          aria-label="Anterior"
+        >
+          &#x276E;
+        </button>
+        <button
+          id="next-btn"
+          class="carousel-btn next-btn"
+          aria-label="Próximo"
+        >
+          &#x276F;
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="servicos">
+      <h2 class="section-title">Nossos Serviços</h2>
+      <p class="section-subtitle">
+        Soluções digitais completas para transformar sua visão em realidade.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon-box">
+            <img
+              src="assets/icons/game-controller-outline.svg"
+              alt="Ícone Games"
+            />
+          </div>
+          <h3>Desenvolvimento de Jogos</h3>
+          <p>
+            Criação de experiências imersivas 2D e 3D. Do conceito à publicação,
+            desenvolvemos mecânicas viciantes e narrativas envolventes para
+            todas as plataformas.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-box">
+            <img src="assets/icons/brush-outline.svg" alt="Ícone Design" />
+          </div>
+          <h3>Design Gráfico & UI/UX</h3>
+          <p>
+            Identidade visual marcante e interfaces intuitivas. Criamos projetos
+            e conceitos visuais para realizar ideias, dar vida a personagens,
+            ambientes e muito mais.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-box">
+            <img
+              src="assets/icons/code-slash-outline.svg"
+              alt="Ícone Fullstack"
+            />
+          </div>
+          <h3>Desenvolvimento Fullstack</h3>
+          <p>
+            Soluções robustas para Web e Mobile. Unimos sites responsivos de
+            alta performance com aplicativos nativos (Android/iOS) em um
+            ecossistema integrado.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+      <h2 class="section-title">Nossa História: Paixão que Virou Projeto</h2>
+      <div class="sobre-content">
+        <img
+          src="assets/images/equipe.jpg"
+          alt="Equipe do Estúdio"
+          loading="lazy"
+        />
+        <div class="sobre-text">
+          <p>
+            A Nonabits Studio começou como um sonho em 2025, quando um grupo de
+            amigos, unidos pela paixão por
+            <strong>jogos, código e design</strong>, decidiu parar de sonhar e
+            começar a construir.
+          </p>
+          <p>
+            Somos mais do que um estúdio: somos criadores. Nossa filosofia é
+            simples: usar nossa criatividade e tecnologia para transformar
+            ideias complexas em soluções digitais simples e elegantes.
+          </p>
+          <p>
+            Cada projeto que aceitamos é tratado como nosso próprio. Ao
+            trabalhar conosco, você não contrata um serviço, mas sim uma equipe
+            dedicada a dar vida à sua visão com inovação e entusiasmo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contato">
+      <h2 class="section-title">Conecte-se Conosco</h2>
+      <p>
+        Siga-nos nas redes sociais e acompanhe nossas novidades e bastidores.
+      </p>
+
+      <div class="social-links-grid">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-item instagram"
+          aria-label="Instagram"
+        >
+          <img
+            src="assets/contact-icons/logo-instagram.svg"
+            alt="Ícone Instagram"
+            class="social-icon"
+          />
+          <span>Instagram</span>
+        </a>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-item youtube"
+          aria-label="YouTube"
+        >
+          <img
+            src="assets/contact-icons/logo-youtube.svg"
+            alt="Ícone YouTube"
+            class="social-icon"
+          />
+          <span>YouTube</span>
+        </a>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-item discord"
+          aria-label="Discord"
+        >
+          <img
+            src="assets/contact-icons/logo-discord.svg"
+            alt="Ícone Discord"
+            class="social-icon"
+          />
+          <span>Discord</span>
+        </a>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-item github"
+          aria-label="GitHub"
+        >
+          <img
+            src="assets/contact-icons/logo-github.svg"
+            alt="Ícone GitHub"
+            class="social-icon"
+          />
+          <span>GitHub</span>
+        </a>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-item twitch"
+          aria-label="Twitch"
+        >
+          <img
+            src="assets/contact-icons/logo-twitch.svg"
+            alt="Ícone Twitch"
+            class="social-icon"
+          />
+          <span>Twitch</span>
+        </a>
+
+        <a
+          href="mailto:contato@pixel-a-prazo.com"
+          class="social-item email"
+          aria-label="E-mail"
+        >
+          <img
+            src="assets/contact-icons/mail-outline.svg"
+            alt="Ícone E-mail"
+            class="social-icon"
+          />
+          <span>E-mail</span>
+        </a>
+      </div>
+    </section>
+
+    <a
+      href="#hero"
+      id="back-to-top"
+      class="back-to-top"
+      aria-label="Voltar ao topo da página"
+    >
+      &#x25B2;
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        &copy; <span id="year"></span> Nonabits. <br />
+        Todos os direitos reservados.
+      </p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
